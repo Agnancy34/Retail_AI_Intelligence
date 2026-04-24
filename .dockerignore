@@ -1,23 +1,49 @@
-logs/
-data/
+# Python artifacts
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
-*.log
-*.tmp
-*.ipynb
-.env
-build/
-dist/
 *.egg-info/
 
-# Ignore test outputs
-tests/__pycache__/
-
-# Ignore VS Code and OS files
-.vscode/
-*.swp
+# Logs and temp files
+logs/
+data/
+*.log
+*.tmp
 *.bak
+*.swp
+
+# Notebooks
+*.ipynb
+
+# Secrets – pass these via --env-file at runtime, never bake into the image
+.env
+.env.*
+
+# Build outputs
+build/
+dist/
+
+# Test outputs
+tests/__pycache__/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Version control
+.git/
+.github/
+
+# IDE & OS
+.vscode/
+.idea/
 Thumbs.db
 .DS_Store
+
+# Docs / reports (not needed at runtime)
+README.md
+*.md
+clear_reports.py
+pytest.ini
+requirements-lock.txt
+runtime.txt
